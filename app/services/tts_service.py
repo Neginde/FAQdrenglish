@@ -1,16 +1,18 @@
-"""AvalAI TTS — extracted from tts_engine.py.
+"""AvalAI TTS — async client (httpx.AsyncClient).
 
 POST {base_url}/audio/speech with model=gemini-3.8-flash-tts.
 Returns WAV bytes ready for <audio> playback.
 
-Sync (requests). API endpoint wraps with asyncio.to_thread.
+No local concurrency cap: AvalAI runs remotely. If the provider rate-limits
+us, it returns HTTP 429 and we surface it as a TTSError (retry logic can be
+added later if needed).
 """
 
 from __future__ import annotations
 
 import logging
 
-import requests
+import httpx
 
 from app.core.config import get_settings
 from app.core.exceptions import TTSError
@@ -36,7 +38,7 @@ class TTSService:
         model: str = "gemini-3.8-flash-tts",
         default_voice: str = "marin",
         response_format: str = "wav",
-        timeout: int = 60,
+        timeout: float = 60.0,
     ) -> None:
         self._api_key = api_key
         self._base_url = base_url.rstrip("/")
@@ -45,7 +47,11 @@ class TTSService:
         self._response_format = response_format
         self._timeout = timeout
 
-    def generate_audio(
+    @property
+    def default_format(self) -> str:
+        return self._response_format
+
+    async def generate_audio(
         self,
         text: str,
         voice: str | None = None,
@@ -83,13 +89,13 @@ class TTSService:
         }
 
         try:
-            resp = requests.post(
-                f"{self._base_url}/audio/speech",
-                json=payload,
-                headers=headers,
-                timeout=self._timeout,
-            )
-        except requests.RequestException as e:
+            async with httpx.AsyncClient(timeout=self._timeout) as client:
+                resp = await client.post(
+                    f"{self._base_url}/audio/speech",
+                    json=payload,
+                    headers=headers,
+                )
+        except httpx.HTTPError as e:
             log.error("tts_network_error", extra={"err": str(e)[:200]})
             raise TTSError(f"TTS network error: {e}") from e
 
@@ -110,10 +116,6 @@ class TTSService:
         if not isinstance(voice, str) or not voice.strip():
             return "coral"
         return cls._LEGACY_SPEAKER_MAP.get(voice.strip().lower(), voice.strip())
-
-    @property
-    def default_format(self) -> str:
-        return self._response_format
 
 
 _tts: TTSService | None = None
