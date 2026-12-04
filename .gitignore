@@ -16,7 +16,7 @@ build/
 .env.*
 !.env.example
 
-# Model (سنگین)
+# Model (heavy)
 bge-m3/
 
 # Data & runtime
@@ -27,13 +27,10 @@ data/qdrant/
 logs/
 *.log
 
+# Local benchmark (dev tool, results not committed)
+tools/benchmark/results/
+
 # OS / Office
 .DS_Store
 Thumbs.db
 ~$*
-
-# Local dev / benchmark artifacts
-benchmark_results/
-benchmark.txt
-run_benchmark.sh
-run_benchmark_rag.py
