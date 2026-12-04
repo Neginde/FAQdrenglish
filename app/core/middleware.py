@@ -26,7 +26,11 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
                 headers["Retry-After"] = str(e.retry_after)
             log.warning(
                 "app_error",
-                extra={"code": e.code, "status": e.status_code, "msg": e.message},
+                extra={
+                    "error_code": e.code,
+                    "status": e.status_code,
+                    "error_message": e.message,
+                },
             )
             return JSONResponse(
                 status_code=e.status_code,
