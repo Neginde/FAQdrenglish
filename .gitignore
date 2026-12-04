@@ -16,18 +16,18 @@ build/
 .env.*
 !.env.example
 
-# Model (سنگین — در git نیست)
+# Model (سنگین)
 bge-m3/
 
-# Data & runtime artifacts
+# Data & runtime
 data/*.db
 data/*.sqlite3
 data/index/
-data/embeddings.npy
+data/qdrant/
 logs/
 *.log
 
-# OS
+# OS / Office
 .DS_Store
 Thumbs.db
 ~$*
