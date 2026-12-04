@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دمو سیستم FAQ آکادمی هفت گنج</title>
+
+    <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            font-style: normal;
+            font-weight: 400;
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            font-style: normal;
+            font-weight: 700;
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+        }
+
+        :root {
+            --bg-dark-navy: #0F172A;
+            --panel-navy: #1E293B;
+            --accent-orange: #FF6B00;
+            --accent-orange-hover: #E05E00;
+            --text-light: #F8FAFC;
+            --text-muted: #94A3B8;
+            --user-msg-bg: #FF6B00;
+            --bot-msg-bg: #334155;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: var(--bg-dark-navy);
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-light);
+            overflow: hidden;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 480px;
+            height: 92vh;
+            background-color: var(--panel-navy);
+            display: flex;
+            flex-direction: column;
+            border: 3px solid var(--accent-orange);
+            border-radius: 45px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 107, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        header .title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        header .subtitle {
+            font-size: 0.75rem;
+            color: var(--accent-orange);
+            font-weight: 700;
+        }
+
+        header .brand {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            display: block;
+        }
+
+        #chat-box {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: #111827;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 18px;
+            border-radius: 22px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        .user-message {
+            align-self: flex-start;
+            background-color: var(--user-msg-bg);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bot-message {
+            align-self: flex-end;
+            background-color: var(--bot-msg-bg);
+            color: var(--text-light);
+            border-bottom-left-radius: 4px;
+            border: 1px solid #475569;
+        }
+
+        .source-container {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255, 107, 0, 0.3);
+            font-size: 0.8rem;
+            color: #FDA4AF;
+        }
+
+        .source-title {
+            font-weight: bold;
+            color: var(--accent-orange);
+            margin-bottom: 3px;
+        }
+
+        .input-area {
+            padding: 15px 20px;
+            background-color: var(--panel-navy);
+            border-top: 1px solid #334155;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .input-area input {
+            flex-grow: 1;
+            padding: 14px 20px;
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            color: var(--text-light);
+            border-radius: 25px;
+            outline: none;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 0.9rem;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .input-area button {
+            padding: 12px 22px;
+            background-color: var(--accent-orange);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Vazirmatn', sans-serif;
+            font-weight: bold;
+        }
+
+        .typing-indicator-box {
+            display: none;
+            align-self: flex-end;
+            background-color: var(--bot-msg-bg);
+            padding: 12px 20px;
+            border-radius: 20px;
+            border-bottom-left-radius: 4px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .dots span {
+            width: 7px;
+            height: 7px;
+            background-color: var(--accent-orange);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .dots span:nth-child(1) { animation-delay: -0.32s; }
+        .dots span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <header>
+        <div class="title">سامانه پاسخ دهی به سوالات متداول آکادمی هفت گنج مدرن</div>
+        <div class="subtitle">ورژن 1.1.0</div>
+        <div class="brand">توسعه یافته توسط شرکت رستا هوش افزار</div>
+    </header>
+
+    <div id="chat-box">
+        <div class="message bot-message" id="welcome-msg">
+            من دستیار هوشمند پاسخ دهی به سوالات متداول آکادمی هفت گنج مدرن هستم. لطفا سوال خود را وارد کنید
+        </div>
+        <div class="typing-indicator-box" id="loading-box">
+            <div class="dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="user-input" placeholder="سوال خود را اینجا بپرسید..." autocomplete="off">
+        <button id="send-btn" onclick="sendMessage()">ارسال</button>
+    </div>
+</div>
+
+<script>
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+    const loadingBox = document.getElementById('loading-box');
+
+    function scrollToBottom() {
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function appendMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('message', sender === 'user' ? 'user-message' : 'bot-message');
+        const content = document.createElement('div');
+        content.innerHTML = text;
+        msgDiv.appendChild(content);
+        chatBox.insertBefore(msgDiv, loadingBox);
+        scrollToBottom();
+        return content;
+    }
+
+    async function sendMessage() {
+        const question = userInput.value.trim();
+
+        if (!question) {
+            alert('لطفاً سوال خود را وارد کنید.');
+            return;
+        }
+
+        // ۱. پاکسازی چت‌باکس: حذف تمام پیام‌های قبلی و خوش‌آمدگویی
+        chatBox.innerHTML = '';
+        // برگرداندن لودینگ باکس به داخل چت‌باکس پس از پاکسازی
+        chatBox.appendChild(loadingBox);
+
+        // ۲. اضافه کردن پیام جدید کاربر به چت‌باکس خالی شده
+        appendMessage(question, 'user');
+        userInput.value = '';
+        sendBtn.disabled = true;
+
+        // نمایش لودینگ افکت داتس
+        loadingBox.style.display = 'block';
+        scrollToBottom();
+        
+        // ساخت کادر خالی برای پیام بات که قراره کاراکتر کاراکتر پر بشه
+        const botContentDiv = appendMessage('', 'bot');
+
+        try {
+            const response = await fetch('chat/stream', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: question })
+            });
+
+            if (!response.ok) throw new Error(`خطای سرور: ${response.status}`);
+
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder("utf-8");
+            let fullText = '';
+
+            // مخفی کردن لودینگ به محض گرفتن اولین چانک داده
+            loadingBox.style.display = 'none';
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                const chunk = decoder.decode(value, { stream: true });
+                const lines = chunk.split('\n');
+
+                for (const line of lines) {
+                    if (line.startsWith('data: ')) {
+                        const data = line.slice(6);
+                        if (data === '[DONE]') break;
+
+                        fullText += data;
+
+                        // تفکیک متن اصلی و سورس‌ها در صورتی که ساختار 📚 Sources ارسال شده باشه
+                        if (fullText.includes('📚 Sources:')) {
+                            let parts = fullText.split('📚 Sources:');
+                            let mainResponse = parts[0];
+                            let sourcesContent = parts[1] ? parts[1].trim() : '';
+
+                            botContentDiv.innerHTML = `
+                                <div>${mainResponse}</div>
+                                <div class="source-container">
+                                    <div class="source-title">📚 منابع استخراج شده:</div>
+                                    <div>${sourcesContent || 'در حال بارگذاری منابع...'}</div>
+                                </div>
+                            `;
+                        } else {
+                            botContentDiv.innerHTML = `<div>${fullText}</div>`;
+                        }
+                        scrollToBottom();
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            loadingBox.style.display = 'none';
+            botContentDiv.innerHTML = '<span style="color:#F87171;">خطا در ارتباط با سرور.</span>';
+        } finally {
+            sendBtn.disabled = false;
+            userInput.focus();
+        }
+    }
+
+    userInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter' && !sendBtn.disabled) {
+            sendMessage();
+        }
+    });
+</script>
+
+</body>
+</html>

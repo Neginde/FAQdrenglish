@@ -1,23 +1,33 @@
 # Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
 venv/
-ENV/
-env.bak/
-venv.bak/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Vercel
-.vercel/
+# Secrets & env
+.env
+.env.*
+!.env.example
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+# Model (سنگین — در git نیست)
+bge-m3/
 
-# Logs
+# Data & runtime artifacts
+data/*.db
+data/*.sqlite3
+data/index/
+data/embeddings.npy
+logs/
 *.log
+
+# OS
+.DS_Store
+Thumbs.db
+~$*

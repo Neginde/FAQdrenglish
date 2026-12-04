@@ -1,73 +1,70 @@
+# embedding.py
 import json
-from sentence_transformers import SentenceTransformer
-import numpy as np
-import os
+from FlagEmbedding import BGEM3FlagModel
+from qdrant_client import QdrantClient, models
+
+from text_utils import normalize_query
+
+COLLECTION_NAME = "faq_collection_v2_hybrid"
+
 
 def main():
-    # تنظیمات
-    FAQ_FILE = "faq_normalized.json"
-    OUTPUT_DIR = "faq_system"
-    
-    # ایجاد پوشه خروجی
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    
-    # 1. بارگذاری FAQ
-    print("📥 Loading FAQs...")
-    with open(FAQ_FILE, "r", encoding="utf-8") as f:
+    client = QdrantClient(url="http://localhost:6333")
+
+    with open("data/faq_normalized_v1.json", "r", encoding="utf-8") as f:
         faqs = json.load(f)
-    
-    print(f"✅ Loaded {len(faqs)} FAQs")
-    
-    # 2. آماده‌سازی متون (سوال + پاسخ)
-    print("📝 Preparing Q+A texts...")
-    qa_texts = []
-    for faq in faqs:
-        text = f"سوال: {faq['question']}\nپاسخ: {faq['answer']}"
-        qa_texts.append(text)
-    
-    # 3. بارگذاری مدل
-    print("🤖 Loading model...")
-    model = SentenceTransformer(
-        "Qwen/Qwen3-Embedding-0.6B",
-        device="cpu",
-        trust_remote_code=True
+
+    model = BGEM3FlagModel("./bge-m3", use_fp16=False)
+
+    # امبدینگ فقط روی سؤال، با همان نرمال‌سازی‌ای که روی سؤال کاربر اعمال می‌شود
+    questions = [normalize_query(f["question"]) for f in faqs]
+    out = model.encode(
+        questions,
+        batch_size=16,
+        return_dense=True,
+        return_sparse=True,
+        return_colbert_vecs=False,
     )
-    
-    # 4. تولید امبدینگ‌ها
-    print("🔧 Generating embeddings...")
-    embeddings = model.encode(
-        qa_texts,
-        convert_to_numpy=True,
-        normalize_embeddings=True,
-        show_progress_bar=True
+
+    if client.collection_exists(COLLECTION_NAME):
+        client.delete_collection(COLLECTION_NAME)
+
+    client.create_collection(
+        collection_name=COLLECTION_NAME,
+        vectors_config={
+            "dense": models.VectorParams(size=1024, distance=models.Distance.COSINE)
+        },
+        sparse_vectors_config={
+            "sparse": models.SparseVectorParams(modifier=models.Modifier.IDF)
+        },
     )
-    
-    # 5. ذخیره
-    print("💾 Saving files...")
-    
-    # امبدینگ‌ها
-    np.save(os.path.join(OUTPUT_DIR, "embeddings.npy"), embeddings)
-    
-    # FAQ ها
-    with open(os.path.join(OUTPUT_DIR, "faqs.json"), "w", encoding="utf-8") as f:
-        json.dump(faqs, f, ensure_ascii=False, indent=2)
-    
-    # اطلاعات
-    info = {
-        "total_faqs": len(faqs),
-        "embedding_dimension": embeddings.shape[1],
-        "text_format": "سوال + پاسخ"
-    }
-    
-    with open(os.path.join(OUTPUT_DIR, "info.json"), "w", encoding="utf-8") as f:
-        json.dump(info, f, ensure_ascii=False, indent=2)
-    
-    print(f"\n🎉 Done! Files saved in '{OUTPUT_DIR}/'")
-    print(f"📊 Embeddings shape: {embeddings.shape}")
-    print(f"📁 Files created:")
-    print(f"   - embeddings.npy")
-    print(f"   - faqs.json")
-    print(f"   - info.json")
+
+    points = []
+    for idx, faq in enumerate(faqs):
+        sparse_raw = out["lexical_weights"][idx]
+        points.append(
+            models.PointStruct(
+                id=idx,
+                vector={
+                    "dense": out["dense_vecs"][idx].tolist(),
+                    "sparse": models.SparseVector(
+                        indices=[int(k) for k in sparse_raw.keys()],
+                        values=[float(v) for v in sparse_raw.values()],
+                    ),
+                },
+                payload={
+                    "faq_id": faq["id"],
+                    "question": faq["question"],
+                    "answer": faq["answer"],
+                },
+            )
+        )
+
+    client.upsert(collection_name=COLLECTION_NAME, points=points, wait=True)
+
+    count = client.count(collection_name=COLLECTION_NAME, exact=True).count
+    print(f"✅ {count} سوال متداول به «{COLLECTION_NAME}» اضافه شد (انتظار: {len(faqs)}).")
+
 
 if __name__ == "__main__":
     main()
