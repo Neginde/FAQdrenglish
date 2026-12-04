@@ -31,3 +31,9 @@ logs/
 .DS_Store
 Thumbs.db
 ~$*
+
+# Local dev / benchmark artifacts
+benchmark_results/
+benchmark.txt
+run_benchmark.sh
+run_benchmark_rag.py

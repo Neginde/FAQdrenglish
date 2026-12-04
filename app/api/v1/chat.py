@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import html
+import json
 from typing import AsyncIterator
 
 from fastapi import APIRouter, Depends, Request
@@ -24,8 +24,8 @@ def _client_ip(request: Request) -> str:
 
 
 def _sse_text(text: str) -> str:
-    safe = html.escape(text, quote=False).replace("\n", "<br>")
-    return f"data: {safe}\n\n"
+    """SSE frame with JSON-encoded string (preserves newlines, escapes quotes)."""
+    return f"data: {json.dumps(text, ensure_ascii=False)}\n\n"
 
 
 @router.post("/stream")
@@ -36,7 +36,6 @@ async def chat_stream(
     limiter=Depends(get_limiter),
     settings=Depends(get_app_settings),
 ) -> StreamingResponse:
-    """SSE streaming chat. Yields sanitized text chunks."""
     ip = _client_ip(request)
     if not limiter.allow(ip):
         raise RateLimitError(
