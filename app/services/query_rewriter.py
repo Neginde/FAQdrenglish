@@ -1,10 +1,8 @@
-"""Query rewriting — turn a follow-up message into a standalone search query.
+"""Query rewriting — async.
 
-Runs BEFORE retrieval when conversation history exists and
-settings.enable_query_rewrite is True.
-
-Failure mode: any exception returns the original message unchanged, so
-retrieval still works with the raw query (fail-open).
+Turns a follow-up message into a standalone search query.
+Runs BEFORE retrieval when conversation history exists.
+Failure mode: any exception returns the original message (fail-open).
 """
 
 from __future__ import annotations
@@ -22,16 +20,14 @@ class LLMQueryRewriter:
         self._llm = llm
         self._max_history_turns = max_history_turns
 
-    def rewrite(self, conversation: Conversation, message: str) -> str:
-        """Return a standalone query. Falls back to `message` on any error."""
+    async def rewrite(self, conversation: Conversation, message: str) -> str:
         history = self._format_history(conversation)
         if not history:
-            # No history → already standalone
             return message
 
         prompt = QUERY_REWRITE_PROMPT.format(history=history, message=message)
         try:
-            rewritten = self._llm.generate(
+            rewritten = await self._llm.generate(
                 [Message(role=Role.USER, content=prompt)]
             )
         except Exception as e:
@@ -48,7 +44,6 @@ class LLMQueryRewriter:
     def _format_history(self, conversation: Conversation) -> str:
         if not conversation.messages:
             return ""
-        # Last N turns (user+assistant pairs)
         recent = conversation.messages[-self._max_history_turns * 2 :]
         lines = []
         for m in recent:

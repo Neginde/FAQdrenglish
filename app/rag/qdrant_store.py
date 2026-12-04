@@ -1,6 +1,4 @@
-"""Qdrant hybrid retrieval.
-
-Extracted from search_engine.py SimpleFAQSearch.ask_stream (search part).
+"""Qdrant hybrid retrieval — async (AsyncQdrantClient).
 
 Pipeline:
   1. Hybrid search: prefetch dense + sparse → RRF fusion (top 2*limit candidates)
@@ -16,7 +14,7 @@ We need dense cosine scores to apply thresholds, so we re-query dense-only.
 
 from __future__ import annotations
 
-from qdrant_client import QdrantClient
+from qdrant_client import AsyncQdrantClient
 from qdrant_client import models as qm
 
 from app.rag.faq_item import FAQItem
@@ -30,27 +28,30 @@ class QdrantStore:
         dense_threshold: float = 0.55,
         relative_gap: float = 0.10,
     ) -> None:
-        self._client = QdrantClient(url=url)
+        self._client = AsyncQdrantClient(url=url)
         self._collection = collection_name
         self._dense_threshold = dense_threshold
         self._relative_gap = relative_gap
 
     @property
-    def client(self) -> QdrantClient:
-        """Expose the raw client (used by /health and build_index)."""
+    def client(self) -> AsyncQdrantClient:
+        """Expose the raw client (used by /health)."""
         return self._client
 
     @property
     def collection_name(self) -> str:
         return self._collection
 
-    def collection_exists(self) -> bool:
+    async def collection_exists(self) -> bool:
         try:
-            return self._client.collection_exists(self._collection)
+            return await self._client.collection_exists(self._collection)
         except Exception:
             return False
 
-    def search(
+    async def close(self) -> None:
+        await self._client.close()
+
+    async def search(
         self,
         dense: list[float],
         sparse: dict[str, float],
@@ -83,7 +84,7 @@ class QdrantStore:
 
         try:
             # 1) Hybrid prefetch + RRF fusion
-            hybrid_results = self._client.query_points(
+            hybrid_response = await self._client.query_points(
                 collection_name=self._collection,
                 prefetch=[
                     qm.Prefetch(query=dense, using="dense", limit=limit * 2),
@@ -92,15 +93,17 @@ class QdrantStore:
                 query=qm.FusionQuery(fusion=qm.Fusion.RRF),
                 limit=limit * 2,
                 with_payload=True,
-            ).points
+            )
+            hybrid_results = hybrid_response.points
 
             # 2) Dense-only scores (for threshold filtering)
-            dense_results = self._client.query_points(
+            dense_response = await self._client.query_points(
                 collection_name=self._collection,
                 query=dense,
                 using="dense",
                 limit=limit * 4,
-            ).points
+            )
+            dense_results = dense_response.points
             dense_score_map = {r.id: r.score for r in dense_results}
             top_score = max(dense_score_map.values(), default=0.0)
 
@@ -126,5 +129,4 @@ class QdrantStore:
             return out
         except Exception:
             # Qdrant down or collection missing → degrade gracefully
-            # (caller decides what to do; we just return empty)
             return []
