@@ -1,11 +1,7 @@
-"""SQLite ConversationRepository — production implementation.
+"""SQLite ConversationRepository — production. Sync.
 
-Schema:
-  conversations(id, summary, created_at, updated_at)
-  messages(id, conversation_id, role, content, created_at)
-
-Foreign key with ON DELETE CASCADE ensures messages are cleaned up when
-a conversation is deleted.
+Sync sqlite3 is faster than aiosqlite for sequential writes. Callers in
+async context should wrap with asyncio.to_thread (chat_service does this).
 """
 
 from __future__ import annotations
@@ -63,7 +59,7 @@ class SQLiteConversationRepository:
                 "ON conversations(updated_at DESC)"
             )
 
-    async def get(self, conversation_id: str) -> Conversation | None:
+    def get(self, conversation_id: str) -> Conversation | None:
         with self._conn() as c:
             row = c.execute(
                 "SELECT * FROM conversations WHERE id = ?", (conversation_id,)
@@ -92,7 +88,7 @@ class SQLiteConversationRepository:
             )
         return conv
 
-    async def save(self, conv: Conversation) -> None:
+    def save(self, conv: Conversation) -> None:
         with self._conn() as c:
             c.execute(
                 """
@@ -125,14 +121,14 @@ class SQLiteConversationRepository:
                     ),
                 )
 
-    async def delete(self, conversation_id: str) -> bool:
+    def delete(self, conversation_id: str) -> bool:
         with self._conn() as c:
             cur = c.execute(
                 "DELETE FROM conversations WHERE id = ?", (conversation_id,)
             )
             return cur.rowcount > 0
 
-    async def list_recent(self, limit: int = 20) -> list[Conversation]:
+    def list_recent(self, limit: int = 20) -> list[Conversation]:
         with self._conn() as c:
             rows = c.execute(
                 "SELECT id FROM conversations ORDER BY updated_at DESC LIMIT ?",
@@ -140,7 +136,7 @@ class SQLiteConversationRepository:
             ).fetchall()
         out: list[Conversation] = []
         for r in rows:
-            conv = await self.get(r["id"])
+            conv = self.get(r["id"])
             if conv:
                 out.append(conv)
         return out
