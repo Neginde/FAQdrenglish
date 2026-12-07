@@ -28,9 +28,16 @@ logs/
 *.log
 
 # Local benchmark (dev tool, results not committed)
-tools/benchmark/results/
 
 # OS / Office
 .DS_Store
 Thumbs.db
 ~$*
+
+# Test coverage
+.coverage
+htmlcov/
+coverage.xml
+
+# Backup files
+*.bak

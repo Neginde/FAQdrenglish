@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دمو سیستم FAQ آکادمی هفت گنج</title>
+    <title>رابط کاربری جهت تست ورژن 2  </title>
 
     <style>
         @font-face {
@@ -20,14 +20,14 @@
         }
 
         :root {
-            --bg-dark-navy: #0F172A;
-            --panel-navy: #1E293B;
-            --accent-orange: #FF6B00;
-            --accent-orange-hover: #E05E00;
+            --bg-dark: #0F172A;
+            --panel-bg: #1E293B;
+            --accent: #FF6B00;
+            --accent-hover: #E05E00;
             --text-light: #F8FAFC;
             --text-muted: #94A3B8;
-            --user-msg-bg: #FF6B00;
-            --bot-msg-bg: #334155;
+            --bot-bg: #334155;
+            --border-color: #334155;
         }
 
         *, *::before, *::after {
@@ -36,143 +36,141 @@
 
         body {
             font-family: 'Vazirmatn', Tahoma, sans-serif;
-            background-color: var(--bg-dark-navy);
+            background-color: var(--bg-dark);
             margin: 0;
-            padding: 10px;
+            padding: 12px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             color: var(--text-light);
-            overflow: hidden;
         }
 
-        .phone-container {
+        .chat-shell {
             width: 100%;
-            max-width: 480px;
+            max-width: 640px;
             height: 92vh;
-            background-color: var(--panel-navy);
+            background-color: var(--panel-bg);
             display: flex;
             flex-direction: column;
-            border: 3px solid var(--accent-orange);
-            border-radius: 45px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 107, 0, 0.15);
+            border: 2px solid var(--accent);
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
             overflow: hidden;
-            position: relative;
         }
 
         header {
             background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
-            padding: 20px 15px;
-            text-align: center;
-            border-bottom: 1px solid #334155;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        header .title {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: var(--text-light);
-            margin-bottom: 4px;
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
-        header .subtitle {
-            font-size: 0.75rem;
-            color: var(--accent-orange);
+        .title {
+            font-size: 1.05rem;
             font-weight: 700;
         }
 
-        header .brand {
-            font-size: 0.65rem;
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            background-color: #0F172A;
+            color: var(--text-light);
+            border: 1px solid #475569;
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+        }
+
+        .session-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
             color: var(--text-muted);
-            margin-top: 5px;
-            display: block;
+            background: rgba(15, 23, 42, 0.7);
+            padding: 6px 10px;
+            border-radius: 10px;
+            gap: 8px;
+        }
+
+        .conv-id {
+            direction: ltr;
+            font-family: monospace;
+            color: #FDBA74;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         #chat-box {
             flex-grow: 1;
-            padding: 20px;
+            padding: 18px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
             background-color: #111827;
         }
 
         .message {
             max-width: 85%;
-            padding: 12px 18px;
-            border-radius: 22px;
-            line-height: 1.7;
-            font-size: 0.95rem;
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.75;
+            font-size: 0.93rem;
+            white-space: pre-wrap;
+            word-break: break-word;
         }
+
         .user-message {
             align-self: flex-start;
-            background-color: var(--user-msg-bg);
-            color: white;
+            background-color: var(--accent);
+            color: #fff;
             border-bottom-right-radius: 4px;
         }
 
         .bot-message {
             align-self: flex-end;
-            background-color: var(--bot-msg-bg);
+            background-color: var(--bot-bg);
             color: var(--text-light);
             border-bottom-left-radius: 4px;
             border: 1px solid #475569;
         }
 
-        .source-container {
-            margin-top: 10px;
-            padding-top: 8px;
-            border-top: 1px dashed rgba(255, 107, 0, 0.3);
-            font-size: 0.8rem;
-            color: #FDA4AF;
-        }
-
-        .source-title {
-            font-weight: bold;
-            color: var(--accent-orange);
-            margin-bottom: 3px;
-        }
-
-        .input-area {
-            padding: 15px 20px;
-            background-color: var(--panel-navy);
-            border-top: 1px solid #334155;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-        .input-area input {
-            flex-grow: 1;
-            padding: 14px 20px;
-            background-color: #0F172A;
-            border: 1px solid #334155;
-            color: var(--text-light);
-            border-radius: 25px;
-            outline: none;
-            font-family: 'Vazirmatn', sans-serif;
-            font-size: 0.9rem;
-            -webkit-appearance: none;
-            appearance: none;
-        }
-
-        .input-area button {
-            padding: 12px 22px;
-            background-color: var(--accent-orange);
-            color: white;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            font-family: 'Vazirmatn', sans-serif;
-            font-weight: bold;
+        .meta-tag {
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            direction: ltr;
+            text-align: left;
         }
 
         .typing-indicator-box {
             display: none;
             align-self: flex-end;
-            background-color: var(--bot-msg-bg);
-            padding: 12px 20px;
-            border-radius: 20px;
+            background-color: var(--bot-bg);
+            padding: 12px 18px;
+            border-radius: 18px;
             border-bottom-left-radius: 4px;
         }
 
@@ -181,10 +179,11 @@
             gap: 5px;
             align-items: center;
         }
+
         .dots span {
             width: 7px;
             height: 7px;
-            background-color: var(--accent-orange);
+            background-color: var(--accent);
             border-radius: 50%;
             animation: bounce 1.4s infinite ease-in-out both;
         }
@@ -196,20 +195,73 @@
             0%, 80%, 100% { transform: scale(0); }
             40% { transform: scale(1.0); }
         }
+
+        .input-area {
+            padding: 14px 16px;
+            background-color: var(--panel-bg);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .input-area input {
+            flex-grow: 1;
+            padding: 12px 16px;
+            background-color: #0F172A;
+            border: 1px solid #334155;
+            color: var(--text-light);
+            border-radius: 20px;
+            outline: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .input-area input:focus {
+            border-color: var(--accent);
+        }
+
+        #send-btn {
+            padding: 12px 20px;
+            background-color: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+        }
+
+        #send-btn:hover:not(:disabled) {
+            background-color: var(--accent-hover);
+        }
+
+        #send-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 <body>
 
-<div class="phone-container">
+<div class="chat-shell">
     <header>
-        <div class="title">سامانه پاسخ دهی به سوالات متداول آکادمی هفت گنج مدرن</div>
-        <div class="subtitle">ورژن 1.1.0</div>
-        <div class="brand">توسعه یافته توسط شرکت رستا هوش افزار</div>
+        <div class="header-top">
+            <div class="title">محیط تست FAQ </div>
+            <div class="actions">
+                <button class="btn-secondary" type="button" onclick="inspectServerHistory()">بررسی تاریخچه</button>
+                <button class="btn-secondary" type="button" onclick="startNewConversation()">مکالمه جدید</button>
+            </div>
+        </div>
+        <div class="session-bar">
+            <span>شناسه مکالمه:</span>
+            <span class="conv-id" id="conv-id-display">هنوز ایجاد نشده (پیام اول می‌سازد)</span>
+        </div>
     </header>
 
     <div id="chat-box">
-        <div class="message bot-message" id="welcome-msg">
-            من دستیار هوشمند پاسخ دهی به سوالات متداول آکادمی هفت گنج مدرن هستم. لطفا سوال خود را وارد کنید
+        <div class="message bot-message">
+            .این محیط برای تست مکالمه چندنوبتی آماده است.
         </div>
         <div class="typing-indicator-box" id="loading-box">
             <div class="dots">
@@ -221,8 +273,8 @@
     </div>
 
     <div class="input-area">
-        <input type="text" id="user-input" placeholder="سوال خود را اینجا بپرسید..." autocomplete="off">
-        <button id="send-btn" onclick="sendMessage()">ارسال</button>
+        <input type="text" id="user-input" placeholder="پیام یا سوال پیگیری خود را بنویسید..." autocomplete="off">
+        <button id="send-btn" type="button" onclick="sendMessage()">ارسال</button>
     </div>
 </div>
 
@@ -231,101 +283,164 @@
     const userInput = document.getElementById('user-input');
     const sendBtn = document.getElementById('send-btn');
     const loadingBox = document.getElementById('loading-box');
+    const convIdDisplay = document.getElementById('conv-id-display');
+
+    const API_BASE = (() => {
+        const p = window.location.pathname;
+        if (p.endsWith('/ui')) return p.slice(0, -3);
+        return p.endsWith('/') ? p.slice(0, -1) : p;
+    })();
+
+    let currentConversationId = null;
+
+    function setConversationId(id) {
+        currentConversationId = id || null;
+        convIdDisplay.textContent = currentConversationId || 'هنوز ایجاد نشده (پیام اول می‌سازد)';
+    }
+
+    function startNewConversation() {
+        setConversationId(null);
+        Array.from(chatBox.children).forEach((el) => {
+            if (el !== loadingBox) el.remove();
+        });
+        appendMessage('مکالمه جدید شروع شد. پیام اول را بفرستید.', 'bot');
+    }
 
     function scrollToBottom() {
         chatBox.scrollTop = chatBox.scrollHeight;
     }
 
-    function appendMessage(text, sender) {
+    function appendMessage(text, sender, metaText = '') {
         const msgDiv = document.createElement('div');
         msgDiv.classList.add('message', sender === 'user' ? 'user-message' : 'bot-message');
-        const content = document.createElement('div');
-        content.innerHTML = text;
-        msgDiv.appendChild(content);
+
+        const textEl = document.createElement('div');
+        textEl.textContent = text;
+        msgDiv.appendChild(textEl);
+
+        let metaEl = null;
+        if (metaText) {
+            metaEl = document.createElement('div');
+            metaEl.classList.add('meta-tag');
+            metaEl.textContent = metaText;
+            msgDiv.appendChild(metaEl);
+        }
+
         chatBox.insertBefore(msgDiv, loadingBox);
         scrollToBottom();
-        return content;
+        return { textEl, metaEl };
+    }
+
+    async function inspectServerHistory() {
+        if (!currentConversationId) {
+            alert('ابتدا یک مکالمه را با ارسال پیام شروع کنید.');
+            return;
+        }
+        try {
+            const res = await fetch(`${API_BASE}/v1/conversations/${encodeURIComponent(currentConversationId)}`);
+            if (!res.ok) {
+                alert(`خطا در دریافت تاریخچه: ${res.status}`);
+                return;
+            }
+            const data = await res.json();
+            const summary = (data.messages || [])
+                .map((m, idx) => `${idx + 1}. [${m.role}] ${m.content}`)
+                .join('\n\n');
+            alert(summary || 'پیامی ثبت نشده است.');
+        } catch (err) {
+            console.error(err);
+            alert('خطا در ارتباط با سرور برای دریافت تاریخچه.');
+        }
     }
 
     async function sendMessage() {
         const question = userInput.value.trim();
-
         if (!question) {
-            alert('لطفاً سوال خود را وارد کنید.');
+            alert('لطفاً پیام خود را وارد کنید.');
             return;
         }
 
-        // ۱. پاکسازی چت‌باکس: حذف تمام پیام‌های قبلی و خوش‌آمدگویی
-        chatBox.innerHTML = '';
-        // برگرداندن لودینگ باکس به داخل چت‌باکس پس از پاکسازی
-        chatBox.appendChild(loadingBox);
-
-        // ۲. اضافه کردن پیام جدید کاربر به چت‌باکس خالی شده
         appendMessage(question, 'user');
         userInput.value = '';
         sendBtn.disabled = true;
-
-        // نمایش لودینگ افکت داتس
         loadingBox.style.display = 'block';
         scrollToBottom();
-        
-        // ساخت کادر خالی برای پیام بات که قراره کاراکتر کاراکتر پر بشه
-        const botContentDiv = appendMessage('', 'bot');
+
+        const startedAt = performance.now();
+        const { textEl: botTextEl, metaEl: botMetaEl } = appendMessage('', 'bot', 'streaming...');
 
         try {
-            const response = await fetch('chat/stream', {
+            const response = await fetch(`${API_BASE}/v1/chat/stream`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ question: question })
+                body: JSON.stringify({
+                    message: question,
+                    conversation_id: currentConversationId
+                })
             });
 
-            if (!response.ok) throw new Error(`خطای سرور: ${response.status}`);
+            if (!response.ok) {
+                throw new Error(`خطای سرور: ${response.status}`);
+            }
 
             const reader = response.body.getReader();
-            const decoder = new TextDecoder("utf-8");
+            const decoder = new TextDecoder('utf-8');
+            let buffer = '';
             let fullText = '';
+            let firstTokenAt = null;
 
-            // مخفی کردن لودینگ به محض گرفتن اولین چانک داده
             loadingBox.style.display = 'none';
 
             while (true) {
                 const { done, value } = await reader.read();
                 if (done) break;
 
-                const chunk = decoder.decode(value, { stream: true });
-                const lines = chunk.split('\n');
+                buffer += decoder.decode(value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop() || '';
 
                 for (const line of lines) {
-                    if (line.startsWith('data: ')) {
-                        const data = line.slice(6);
-                        if (data === '[DONE]') break;
+                    const trimmed = line.trim();
+                    if (!trimmed.startsWith('data: ')) continue;
 
-                        fullText += data;
+                    const rawPayload = trimmed.slice(6);
+                    if (rawPayload === '[DONE]') continue;
 
-                        // تفکیک متن اصلی و سورس‌ها در صورتی که ساختار 📚 Sources ارسال شده باشه
-                        if (fullText.includes('📚 Sources:')) {
-                            let parts = fullText.split('📚 Sources:');
-                            let mainResponse = parts[0];
-                            let sourcesContent = parts[1] ? parts[1].trim() : '';
+                    let parsed = rawPayload;
+                    try {
+                        parsed = JSON.parse(rawPayload);
+                    } catch (_) {
+                        parsed = rawPayload;
+                    }
 
-                            botContentDiv.innerHTML = `
-                                <div>${mainResponse}</div>
-                                <div class="source-container">
-                                    <div class="source-title">📚 منابع استخراج شده:</div>
-                                    <div>${sourcesContent || 'در حال بارگذاری منابع...'}</div>
-                                </div>
-                            `;
-                        } else {
-                            botContentDiv.innerHTML = `<div>${fullText}</div>`;
+                    if (parsed && typeof parsed === 'object' && parsed.type === 'conversation_id') {
+                        setConversationId(parsed.conversation_id);
+                        continue;
+                    }
+
+                    if (typeof parsed === 'string') {
+                        if (firstTokenAt === null && parsed.length > 0) {
+                            firstTokenAt = performance.now();
                         }
+                        fullText += parsed;
+                        botTextEl.textContent = fullText;
                         scrollToBottom();
                     }
                 }
             }
+
+            const totalMs = Math.round(performance.now() - startedAt);
+            const ttftMs = firstTokenAt ? Math.round(firstTokenAt - startedAt) : totalMs;
+            if (botMetaEl) {
+                botMetaEl.textContent = `TTFB: ${ttftMs}ms | Total: ${totalMs}ms`;
+            }
         } catch (error) {
             console.error('Error:', error);
             loadingBox.style.display = 'none';
-            botContentDiv.innerHTML = '<span style="color:#F87171;">خطا در ارتباط با سرور.</span>';
+            botTextEl.textContent = 'خطا در ارتباط با سرور.';
+            if (botMetaEl) {
+                botMetaEl.textContent = 'error';
+            }
         } finally {
             sendBtn.disabled = false;
             userInput.focus();

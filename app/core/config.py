@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     ollama_model: str = "gemma3:12b"
     ollama_num_parallel: int = 4
     max_concurrent_llm: int = 2
+    llm_max_tokens: int = 200
     queue_timeout: float = 10.0
     keep_alive: str = "24h"
 

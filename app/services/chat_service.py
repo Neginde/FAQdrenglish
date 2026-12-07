@@ -10,9 +10,9 @@ Flow (per request):
   6. save conversation                (asyncio.to_thread)
   7. log interaction                  (sync, non-blocking enough)
 
-Yields sanitized chunks only. The frontend accumulates them into the final
-answer. Sources (retrieved FAQs) are logged server-side, NOT returned to the
-client.
+Yields:
+  - First item: ("__conversation_id__", conversation_id)
+  - Then: sanitized text chunks
 """
 
 from __future__ import annotations
@@ -31,6 +31,7 @@ from app.rag.faq_item import FAQItem
 from app.rag.retriever import Retriever
 from app.repositories.base import ConversationRepository
 from app.services.llm_client import LLMClient
+from app.services.response_postprocessor import detect_social, social_response
 from app.services.query_rewriter import LLMQueryRewriter
 
 log = get_logger("chat")
@@ -68,28 +69,54 @@ class ChatService:
         *,
         conversation_id: str | None,
         user_message: str,
-    ) -> AsyncIterator[str]:
-        """Yield sanitized answer chunks. Saves conversation + logs after."""
+    ) -> AsyncIterator[str | tuple]:
+        """
+        Yields:
+          1. ("__conversation_id__", conversation_id)   ← first item
+          2. text chunks (str)
+        """
         settings = get_settings()
         started = time.perf_counter()
 
-        # ── 1. load/create conversation ─────────────────
+        # ── 1. load / create conversation ─────────────────
         conv = None
         if conversation_id:
             conv = await asyncio.to_thread(self._repo.get, conversation_id)
         if conv is None:
             conv = Conversation()
 
+        # First yield: conversation_id
+        yield ("__conversation_id__", conv.id)
+
         had_history = bool(conv.messages)
         rewritten_query: str | None = None
         items: list[FAQItem] = []
         full_answer = ""
-        error: Exception | None = None
+        buffer = StreamBuffer(self._buffer_cfg)
+
+        # ── 1.5. social bypass (before LLM) ──────────
+        social_kind = detect_social(user_message)
+        if social_kind is not None:
+            from app.domain.prompts import _script_label as _lang
+            lang = _lang(user_message)
+            answer = social_response(social_kind, lang)
+            log.info("social_bypass", extra={"kind": social_kind, "lang": lang})
+
+            # Persist to conversation history
+            conv.add(Message(role=Role.USER, content=user_message))
+            conv.add(Message(role=Role.ASSISTANT, content=answer))
+            try:
+                await asyncio.to_thread(self._repo.save, conv)
+            except Exception as e:
+                log.warning("save_failed", extra={"err": str(e)[:200]})
+
+            yield answer
+            return
 
         try:
             # ── 2. query rewrite (history only) ─────────
             query = user_message
-            if had_history and self._enable_rewrite:
+            if had_history and self._enable_rewrite and self._rewriter is not None:
                 try:
                     query = await self._rewriter.rewrite(conv, user_message)
                     rewritten_query = query
@@ -108,10 +135,10 @@ class ChatService:
                 user_message=user_message,
                 support_whatsapp_fa=settings.support_whatsapp_fa,
                 history_limit=self._history_limit,
+                retrieved_count=len(items),
             )
 
             # ── 5. stream LLM tokens → buffer → yield ───
-            buffer = StreamBuffer(self._buffer_cfg)
             async for token in self._llm.stream(msgs):
                 for chunk in buffer.feed(token):
                     full_answer += chunk
@@ -128,8 +155,7 @@ class ChatService:
                 full_answer = fallback
                 yield fallback
 
-        except Exception as e:
-            error = e
+        except Exception:
             log.exception("chat_stream_error")
             from app.rag.no_answer import build_no_answer_message
 
@@ -161,7 +187,7 @@ class ChatService:
                         "first_emit_ms": int(
                             (buffer.first_emit_latency or 0) * 1000
                         )
-                        if "buffer" in locals()
+                        if buffer.first_emit_latency is not None
                         else None,
                     },
                     language=detect_language(user_message),
@@ -173,5 +199,34 @@ class ChatService:
             if rewritten_query:
                 log.info(
                     "rewritten_query",
-                    extra={"original": user_message[:80], "rewritten": rewritten_query[:80]},
+                    extra={
+                        "original": user_message[:80],
+                        "rewritten": rewritten_query[:80],
+                    },
                 )
+
+    # ─────────────────────────────────────────────────────
+    async def handle(
+        self,
+        *,
+        conversation_id: str | None,
+        user_message: str,
+    ) -> tuple[str, str]:
+        """Non-streaming version.
+
+        Returns:
+            (conversation_id, full_answer)
+        """
+        full_answer = ""
+        conv_id: str | None = None
+
+        async for item in self.handle_stream(
+            conversation_id=conversation_id,
+            user_message=user_message,
+        ):
+            if isinstance(item, tuple) and item[0] == "__conversation_id__":
+                conv_id = item[1]
+                continue
+            full_answer += item
+
+        return conv_id or "", full_answer

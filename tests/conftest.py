@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 from typing import AsyncIterator
 
 import pytest
@@ -88,13 +87,14 @@ def fake_chat_service(inmemory_repo, fake_retriever, fake_llm):
 
 
 @pytest.fixture
-def test_client(fake_chat_service):
-    """FastAPI TestClient with overridden ChatService dependency."""
-    from app.api.deps import get_chat_service
+def test_client(fake_chat_service, inmemory_repo):
+    """FastAPI TestClient with overridden ChatService and ConversationRepository."""
+    from app.api.deps import get_chat_service, get_conversation_repo
     from app.main import create_app
 
     app = create_app()
     app.dependency_overrides[get_chat_service] = lambda: fake_chat_service
+    app.dependency_overrides[get_conversation_repo] = lambda: inmemory_repo
     with TestClient(app) as client:
         yield client
     app.dependency_overrides.clear()

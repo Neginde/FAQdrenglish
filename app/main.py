@@ -7,7 +7,7 @@ import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
@@ -68,7 +68,8 @@ def create_app() -> FastAPI:
     # Legacy UI (kept during transition)
     if Path("templates/index.html").exists():
         @app.get("/", response_class=HTMLResponse)
-        async def index(request):
+        @app.get("/ui", response_class=HTMLResponse)
+        async def index(request: Request):
             return templates.TemplateResponse("index.html", {"request": request})
 
     return app

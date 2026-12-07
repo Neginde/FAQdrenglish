@@ -48,6 +48,7 @@ class OllamaClient:
         timeout: float = 120.0,
         connect_timeout: float = 10.0,
         max_concurrent: int = 2,
+        max_tokens: int = 200,
         options: dict | None = None,
     ) -> None:
         self._chat_url = f"{base_url.rstrip('/')}/api/chat"
@@ -55,18 +56,23 @@ class OllamaClient:
         self._model = model
         self._keep_alive = keep_alive
         self._timeout = httpx.Timeout(timeout, connect=connect_timeout)
+        self._max_concurrent = max_concurrent
         self._semaphore = asyncio.Semaphore(max_concurrent)
+        self._max_tokens = max_tokens
         self._options = options or {
             "temperature": 0.3,
             "top_p": 0.9,
             "num_ctx": 4096,
+            "num_predict": max_tokens,   # ← پاسخ اصلی (stream)
         }
 
     @property
     def max_concurrent(self) -> int:
-        return self._semaphore._value + (
-            self._semaphore._waiters.__len__() if self._semaphore._waiters else 0
-        )  # best-effort info; not for correctness
+        return self._max_concurrent
+
+    @property
+    def max_tokens(self) -> int:
+        return self._max_tokens
 
     # ── health / warm-up ─────────────────────────────
     async def warm_up(self, timeout: float = 180.0) -> bool:
@@ -150,5 +156,6 @@ def get_llm_client() -> OllamaClient:
             model=s.ollama_model,
             keep_alive=s.keep_alive,
             max_concurrent=s.max_concurrent_llm,
+            max_tokens=getattr(s, "llm_max_tokens", 200),
         )
     return _llm

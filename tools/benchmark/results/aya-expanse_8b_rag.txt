@@ -1,0 +1,351 @@
+Model: aya-expanse:8b
+Benchmark: via ChatService
+
+──────── Q1 ────────
+Q: قیمت دوره کودکان چنده؟
+A: قیمت دوره‌های کودکان در آکادمی دکتر اینگیلیش بر اساس سطوح مختلف و بسته به نیازهای آموزشی فرزندتان متفاوت است. برای مشاهده دقیق قیمت‌ها، می‌توانید به بخش محصولات وبسایت مراجعه کنید.
+
+لطفاً توجه داشته باشید که ما یک جلسه رایگان از دوره را در اختیار والدین قرار داده‌ایم تا بتوانید قبل از خرید، کیفیت و روش آموزش را تجربه کنید.
+[elapsed: 3.3s]
+
+──────── Q2 ────────
+Q: برای فرزند ۵ ساله من مناسب است؟
+A: بله، دکتر اینگیلیش برای فرزند ۵ ساله شما نیز مناسب است. محیط آموزشی ما به گونه‌ای طراحی شده که کودکان بدون احساس فشار و به‌تدریج برای استفاده از زبان انگلیسی آماده می‌شوند. هدف ما فقط صحبت کردن نیست؛ ساختن اعتمادبه‌نفس در کنار مهارت زبانی است.
+
+برای اطمینان بیشتر، می‌توانید اپلیکیشن را رایگان نصب کنید، سطح فرزندتان را تعیین کنید و یک جلسه کامل از دوره را بدون پرداخت هزینه تجربه نمایید.
+[elapsed: 3.6s]
+
+──────── Q3 ────────
+Q: چطور ثبت‌نام کنم؟
+A: برای ثبت‌نام، ابتدا دوره یا محصول مورد نظر خود را انتخاب کنید. سپس از طریق وبسایت یا اپلیکیشن ما، اطلاعات خود را وارد کرده و فرایند ثبت‌نام را تکمیل نمایید.
+[elapsed: 2.0s]
+
+──────── Q4 ────────
+Q: تفاوت دوره‌های شما با بقیه چیه؟
+A: تفاوت دوره‌های ما با دیگران در کیفیت بالای آموزش آنلاین و استفاده از هوش مصنوعی برای پشتیبانی است. همچنین، محتوای اختصاصی و متنوع ما به کودکان کمک می‌کند تا به راحتی زبان انگلیسی را بیاموزند.
+[elapsed: 2.3s]
+
+──────── Q5 ────────
+Q: آیا جلسه رایگان دارید؟
+A: بله، ما یک جلسه رایگان از هر دوره آموزشی را در اختیار خانواده‌ها قرار داده‌ایم تا بتوانند بدون هیچ گونه هزینه‌ای، کیفیت و روش آموزش ما را تجربه کنند. این جلسه به شما اجازه می‌دهد تا فضای کلاس، کتاب‌ها، فلش‌کارت‌ها، سریال اختصاصی، بازی‌ها، تمرین‌ها و سایر منابع آموزشی را از نزدیک مشاهده نمایید.
+[elapsed: 3.0s]
+
+──────── Q6 ────────
+Q: پشتیبانی چطوریه؟
+A: پشتیبانی ما از طریق دستیار هوش مصنوعی آغاز می‌شود. اگر سؤال شما با این دستیار پاسخ داده نشد، یا نیاز به بررسی حساب، خرید، پرداخت یا سفارش داشتید، می‌توانید مستقیماً با تیم پشتیبانی ما در تماس باشید. آنها در هر زمان آماده کمک و راهنمایی هستند.
+[elapsed: 2.6s]
+
+──────── Q7 ────────
+Q: اپلیکیشن دارید؟
+A: اپلیکیشن‌های ما بر روی دستگاه‌هایی که از سیستم عامل‌های iOS یا Android پشتیبانی می‌کنند، قابل استفاده هستند. برای نصب اپلیکیشن، می‌توانید از بخش محصولات وبسایت ما یا فروشگاه‌های معتبر مانند کافه بازار، مایکت، اناردونی و سیبچه، نام اپلیکیشن را جستجو کرده و آن را دانلود و نصب نمایید.
+[elapsed: 2.9s]
+
+──────── Q8 ────────
+Q: برای چه سنی مناسبه؟
+A: این دوره‌ها برای کودکان و نوجوانان بین ۳.۵ تا ۱۴ سال طراحی شده است. شما می‌توانید با نصب اپلیکیشن دکتر اینگلیش، سطح زبان فرزندتان را ارزیابی کنید و یک جلسه از دوره را مشاهده نمایید تا مطمئن شوید که محتوا برای او مناسب است.
+[elapsed: 2.6s]
+
+──────── Q9 ────────
+Q: روش تدریس چطوریه؟
+A: روش آموزشی دکتر اینگیلیش بر پایه یادگیری تدریجی و فعال طراحی شده است. کودکان از طریق داستان‌ها، بازی‌ها، فعالیت‌های عملی و تکرار هدفمند، به صورت تعاملی و سرگرم‌کننده زبان انگلیسی را می‌آموزند. این روش تضمین می‌کند که دانش‌آموزان نه تنها لغات و قواعد را حفظ کنند، بلکه بتوانند از آن‌ها در زندگی واقعی استفاده نمایند.
+[elapsed: 3.1s]
+
+──────── Q10 ────────
+Q: مدرک می‌دید؟
+A: فرزندتان نیازی به گذراندن آزمون قبل از شروع دوره ندارد. تعیین سطح رایگان، که برای یافتن بهترین نقطه شروع برای یادگیری زبان انجام می‌شود، کافی است. این فرایند تضمین می‌کند که آموزش از سطحی مناسب با توانایی‌های فعلی فرزندتان آغاز شود.
+[elapsed: 2.4s]
+
+──────── Q11 ────────
+Q: آیا برای فرزند من که قبلاً کلاس رفته هم مناسبه؟
+A: فرزند شما حتی اگر قبلاً کلاس زبان رفته باشد، همچنان می‌تواند از دوره‌های دکتر اینگیلیش بهره ببرد. ما سطح زبان او را ارزیابی می‌کنیم و مطمئن می‌شویم که از نقطه‌ای مناسب برای پیشرفت بهتر شروع کند.
+[elapsed: 2.5s]
+
+──────── Q12 ────────
+Q: اگه فرزندم خجالتی باشه چیکار کنم؟
+A: اگر فرزندتان خجالتی باشد، نگران نباشید! در دکتر اینگیلیش، ما محیطی امن و حمایتی برای همه کودکان ایجاد کرده‌ایم تا بدون ترس از اشتباه، زبان انگلیسی را بیاموزند. هدف ما کمک به کودکان برای کسب اعتمادبه‌نفس و مهارت زبانی است، نه فقط صحبت کردن.
+[elapsed: 2.7s]
+
+──────── Q13 ────────
+Q: How much is the kids course?
+A: The cost of the kids course is not explicitly stated in our available knowledge. However, we offer a comprehensive package that includes access to the app, personalized learning, exclusive content, and progress tracking for one child. For additional children, we recommend purchasing separate packages to ensure they each have dedicated access.
+[elapsed: 2.4s]
+
+──────── Q14 ────────
+Q: Is it suitable for my 5-year-old?
+A: This course is designed for children aged 3.5 to 14, taking into account different learning styles and personalities. While we focus on building confidence in using English, the interactive nature of our app—including videos, games, and exercises—can be particularly engaging for a child who is shy or less verbal. The free level assessment and trial lesson allow you to see firsthand how your child interacts with the material before committing to a full course.
+[elapsed: 3.0s]
+
+──────── Q15 ────────
+Q: How do I enroll?
+A: To enroll, simply visit our website or download the Dr. English app from popular app stores like Cafe Bazaar, MyKit, AnarDuni, or Sibcheh. Then, follow the registration process to get started!
+[elapsed: 2.0s]
+
+──────── Q16 ────────
+Q: What makes your courses different?
+A: Our courses are designed to cater to different learning styles. With various tools and methods, each child can experience and understand concepts in their unique way, just like our offline classes but tailored for remote learning.
+[elapsed: 1.9s]
+
+──────── Q17 ────────
+Q: Do you offer a free trial?
+A: Yes, we offer a free trial session to help you and your child experience the quality of our teaching. This allows you to make an informed decision about enrolling in our program. There's no obligation to purchase after the trial; it's simply a chance to see if Dr English Academy is the right fit for your family.
+[elapsed: 2.4s]
+
+──────── Q18 ────────
+Q: How does support work?
+A: You can reach out to the Dr. English AI Learning Assistant for help with your course or lesson questions at any time. It's available 24/7 and designed specifically for our educational content. If you have a complex issue that requires human assistance, like account management, payments, or ordering, contact our support team through WhatsApp.
+[elapsed: 2.4s]
+
+──────── Q19 ────────
+Q: Do you have an app?
+A: Yes, we have an app! You can download it from our website or popular app stores like Google Play Store and Apple App Store. It's available for both iOS and Android devices.
+[elapsed: 1.9s]
+
+──────── Q20 ────────
+Q: What ages is it for?
+A: The packages are designed for children and teenagers aged 3.5 to 14 years old.
+[elapsed: 1.4s]
+
+──────── Q21 ────────
+Q: What's your teaching method?
+A: Our teaching method focuses on creating a cohesive learning journey, ensuring each stage builds upon the last. This consistent approach provides children with a sense of familiarity and security, fostering a positive environment for learning.
+
+For remote education, we offer packages that don't require online classes but if you prefer virtual sessions, you can request them through our website or app.
+[elapsed: 2.5s]
+
+──────── Q22 ────────
+Q: Do you provide a certificate?
+A: Yes, our app offers some free content. To access more comprehensive materials and complete courses, you can purchase a subscription.
+
+For certification, our academy provides digital badges upon completion of specific course milestones. These badges are a great way to showcase your progress and achievements.
+[elapsed: 2.2s]
+
+──────── Q23 ────────
+Q: What is the difference between "a" and "an"?
+A: I don't have exact information about the difference between "a" and "an" at the moment. Please reach out to the educational assistant for a more detailed explanation.
+[elapsed: 1.7s]
+
+──────── Q24 ────────
+Q: Can you explain the past tense of "go"?
+A: I'm sorry, I don't have information about the past tense of "go." I can only help with questions about Dr English Academy.
+
+For grammatical explanations and language learning support, please use the related educational assistant.
+[elapsed: 1.9s]
+
+──────── Q25 ────────
+Q: می‌خوام کلمه hello رو به فرزندم یاد بدم، چطور؟
+A: فرزندتان می‌تواند کلمه «hello» را با گوش دادن و تقلید یاد بگیرد. به او کمک کنید تا این کلمه را در جملات مختلف استفاده کند، مثلاً «hello، چطورید؟» یا «سلام، من خوشحالم که با تو صحبت می‌کنم.» این روش نه تنها به یادگیری کلمه جدید کمک می‌کند، بلکه اعتمادبه‌نفس او را در ارتباط برقرار کردن نیز تقویت می‌کند.
+[elapsed: 3.6s]
+
+──────── Q26 ────────
+Q: تفاوت "apple" و "orange" چیه؟
+A: I don't have exact information about the difference between an apple and an orange at the moment. Please reach out to Dr English Academy support for an accurate answer.
+[elapsed: 1.7s]
+
+──────── Q27 ────────
+Q: معنی جمله "How are you?" به فارسی چیه؟
+A: معنی جمله "How are you?" به فارسی «حال شما چطور است؟» می‌باشد. من به عنوان دستیار هوشمند آکادمی دکتر اینگلیش، فقط می‌توانم در مورد موضوعات مرتبط با آکادمی و دوره‌های آن کمک کنم. برای یادگیری زبان انگلیسی، لطفاً از دستیار آموزشی مربوطه استفاده کنید.
+[elapsed: 2.6s]
+
+──────── Q28 ────────
+Q: چطور به بچه‌ام یاد بدم "I love you" رو بگه؟
+A: برای آموزش گفتن "I love you" به کودک، می‌توانید از روش‌های زیر استفاده کنید:
+
+• تکرار و تقلید: با تکرار عبارت "من تو را دوست دارم" (یا ترجمه مشابهی که برای او مناسب است) به طور مرتب و تشویق او به تقلید، این جمله را در ذهن او ثبت کنید.
+
+• بازی و سرگرمی: از بازی‌ها و فعالیت‌هایی استفاده کنید که در آن، ابراز عشق و محبت بخشی از داستان یا نقش‌آفرینی باشد. این روش نه تنها یادگیری را جذاب می‌کند، بلکه تجربه‌ای عاطفی نیز به همراه دارد.
+
+• ارتباط نزدیک: لحظات صمیمی و خاص را با کودک خود بگذرانید. در آغوش گرفتن، نوازش کردن و گفتن "من تو را دوست دارم" در این لح
+[elapsed: 5.5s]
+
+──────── Q29 ────────
+Q: آیا دوره شما برای learning English from scratch مناسبه؟
+A: Our program is designed to teach English from scratch, so it's absolutely suitable for beginners. We tailor our teaching methods to each child's level, ensuring they learn with confidence and enjoy the process.
+[elapsed: 2.0s]
+
+──────── Q30 ────────
+Q: فرزندم می‌گه "I don't like English"، چیکار کنم؟
+A: فرزندتان ممکن است از روش‌های سنتی آموزش که فقط بر حفظ و تکرار متمرکز است، خسته شده باشد. دکتر اینگیلیش با استفاده از داستان‌ها، شخصیت‌های کارتونی، بازی‌ها و فعالیت‌های عملی، یادگیری زبان را به تجربه‌ای جذاب و سرگرم‌کننده تبدیل می‌کند تا انگیزه فرزندتان برای یادگیری تقویت شود.  همراه او در این مسیر باشید و از کشف دنیای انگلیسی لذت ببرید!
+[elapsed: 3.8s]
+
+──────── Q31 ────────
+Q: تلفظ صحیح "th" در انگلیسی چیه؟
+A: اطلاعات دقیقی درباره تلفظ "th" در انگلیسی در دسترسم نیست. لطفاً برای پاسخ دقیق‌تر با تیم پشتیبانی آکادمی در ارتباط باشید. من فقط می‌توانم درباره آکادمی دکتر اینگلیش و دوره‌هایش کمکتان کنم.
+[elapsed: 2.2s]
+
+──────── Q32 ────────
+Q: "Present perfect" رو ساده توضیح بده.
+A: متأسفانه اطلاعات دقیقی درباره «Present Perfect» در دسترسم نیست. لطفاً برای یادگیری بهتر این زمان، از دستیار هوشمند آموزشی ما استفاده کنید.
+[elapsed: 1.8s]
+
+──────── Q33 ────────
+Q: آیا اپلیکیشن شما gamification داره؟
+A: یک بازی‌های تعاملی در اپلیکیشن ما وجود دارد که به کودکان انگیزه می‌دهد تا با اشتیاق بیشتر یاد بگیرند. این ویژگی‌ها شامل پاداش‌ها، دستاوردهای مجازی و رتبه‌بندی است که یادگیری را سرگرم‌کننده و جذاب می‌کند.
+
+لطفاً برای اطلاعات بیشتر در مورد محتوای آموزشی اپلیکیشن، با دستیار هوشمند آموزشی تماس بگیرید.
+[elapsed: 3.2s]
+
+──────── Q34 ────────
+Q: فرزندم ۷ سالشه، از کجا شروع کنیم؟
+A: فرزند شما در سن مناسبی برای شروع یادگیری زبان انگلیسی است. با توجه به اینکه هیچ آشنایی قبلی ندارد، می‌توانید از روش‌های سرگرم‌کننده و مرحله‌ای دکتر اینگیلیش استفاده کنید که به او کمک می‌کند پایه‌های زبان را به راحتی بیاموزد. این روش‌ها شامل بازی‌ها، ترانه‌ها و فعالیت‌هایی است که یادگیری را لذت‌بخش و ماندگار می‌کند.
+[elapsed: 3.2s]
+
+──────── Q35 ────────
+Q: چطور به بچه ۵ ساله الفبای انگلیسی رو یاد بدم؟
+A: برای آموزش الفبای انگلیسی به کودک ۵ ساله، می‌توانید از روش‌های سرگرم‌کننده و جذاب استفاده کنید. خواندن کتاب‌های تصویری و ترانه‌های کودکانه با حروف الفبا، بازی‌های آموزشی، و تمرین نوشتن حروف به همراه نام اشیاء روزمره، همه راهکارهای خوبی برای شروع یادگیری هستند. مهم این است که این روند را با صبر و حوصله دنبال کنید و از هر لحظه‌ای که کودک علاقه نشان می‌دهد، بهره ببرید.
+[elapsed: 3.6s]
+
+──────── Q36 ────────
+Q: بهترین روش یادگیری لغات برای کودکان چیه؟
+A: فرزندت می‌تواند لغات جدید را با بازی‌ها و فعالیت‌های سرگرم‌کننده یاد بگیرد. مثلاً، می‌توانید با هم بازی‌های کارتی یا پازل‌هایی که شامل تصاویر و کلمات هستند، انجام دهید. همچنین، خواندن کتاب‌های مصور و داستان‌های ساده به او کمک می‌کند تا لغات جدید را در متن ببیند و یاد بگیرد. مهم این است که یادگیری برای او لذت‌بخش و سرگرم‌کننده باشد.
+[elapsed: 3.4s]
+
+──────── Q37 ────────
+Q: آیا تماشای کارتون انگلیسی برای یادگیری مفیده؟
+A: تماشای کارتون انگلیسی می‌تواند برای یادگیری زبان مفید باشد، اما فقط بخشی از روند آموزش است. ما در آکادمی دکتر اینگلیش، علاوه بر کارتون‌ها و فلش‌کارت‌ها، از روش‌های متنوعی مانند داستان‌خوانی، بازی‌های آموزشی و تعامل مستقیم استفاده می‌کنیم تا یادگیری را سرگرم‌کننده و موثرتر کنیم.
+[elapsed: 2.9s]
+
+──────── Q38 ────────
+Q: چطور تلفظ فرزندم رو اصلاح کنم؟
+A: فرزندتان ممکن است در حین یادگیری زبان انگلیسی اشتباه کند، اما این بخشی طبیعی از روند یادگیری است. به جای اصلاح فوری، تشویق او به تفکر و کشف پاسخ درست را مد نظر قرار دهید. با پرسیدن سؤالات ساده، می‌توانید او را در مسیر یافتن پاسخ راهنمایی کنید. این روش نه تنها اشتباه کردن را کاهش می‌دهد، بلکه اعتمادبه‌نفس او را نیز تقویت می‌کند.
+[elapsed: 3.2s]
+
+──────── Q39 ────────
+Q: تفاوت British و American English چیه؟
+A: The difference between British and American English is like comparing two friends who speak the same language but have different accents, words, and even spelling. Some words are spelled differently, like "colour" (British) versus "color" (American), and they might say things in a slightly different way, like using "lift" (British) or "elevator" (American). But they both understand each other! Just like these friends, British and American English are unique but still part of the same language.
+[elapsed: 3.2s]
+
+──────── Q40 ────────
+Q: برای شروع، phonics بهتره یا sight words؟
+A: اطلاعات دقیقی دربارهٔ این موضوع در دسترسم نیست. لطفاً برای پاسخ دقیق‌تر با تیم پشتیبانی آکادمی در ارتباط باشید. من فقط می‌توانم دربارهٔ آکادمی دکتر اینگلیشی و دوره‌هایش کمکتان کنم.
+[elapsed: 2.2s]
+
+──────── Q41 ────────
+Q: چطور بچه رو به reading علاقه‌مند کنم؟
+A: برای تشویق بچه به علاقه‌مندی به خواندن، می‌توانید از روش‌های زیر استفاده کنید:
+
+• زمان با کیفیت بگذرانید: با هم کتاب بخوانید، به کتابخانه بروید یا در خانه گوشه‌ای را به عنوان کافه کتاب کوچک خودتان تبدیل کنید. این لحظات مشترک، علاقه او را به خواندن تقویت می‌کند.
+
+• انتخاب کتاب مناسب: به سلیقه و علایق او توجه کنید. اگر از یک شخصیت کارتونی یا حیوان خاص خوشش می‌آید، کتاب‌هایی با آن موضوع انتخاب کنید. همچنین، کتاب‌هایی با تصاویر جذاب و رنگارنگ می‌تواند توجه او را جلب کند.
+
+• بحث در مورد کتاب‌ها: بعد از خواندن هر کتاب، در مورد داستان، شخصیت‌ها و چیزهای جدیدی که یاد گرفته است، صحبت کنید. این
+[elapsed: 5.0s]
+
+──────── Q42 ────────
+Q: بازی‌های آموزشی انگلیسی برای کودکان چی پیشنهاد می‌کنید؟
+A: بازی‌های آموزشی ما به گونه‌ای طراحی شده‌اند که یادگیری زبان انگلیسی را در حین بازی و سرگرمی ممکن می‌کنند. این گیم‌ها با ترکیب سرگرمی و آموزش، مهارت‌های زبانی کودک شما را به روشی جذاب و موثر تقویت خواهند کرد.
+[elapsed: 2.5s]
+
+──────── Q43 ────────
+Q: آیا یادگیری زبان دوم در سن کم باعث سردرگمی می‌شه؟
+A: یادگیری زبان دوم در سن کم به‌طور طبیعی ممکن است کمی چالش‌برانگیز به نظر برسد، اما تحقیقات نشان می‌دهد که کودکان با توانایی فوق‌العاده‌ای برای یادگیری زبان‌های جدید متولد می‌شوند. همان‌طور که در  ذکر شده، مهم‌ترین عامل موفقیت، روش آموزشی مناسب و انگیزه کودک است.
+
+در واقع، شروع زودهنگام یادگیری زبان انگلیسی مزایای زیادی دارد. کودکان در سنین پایین می‌توانند تلفظ و واژگان را به راحتی جذب کنند و ارتباط مؤثر با دیگران را بیاموزند. این مهارت‌ها نه تنها به بهبود عملکرد تحصیلی آنها کمک می‌کند، بلکه اعتماد به نفس و توانایی برقراری ارتباط با افراد مختلف از فرهنگ‌ها و کشورهای گوناگون را نیز تقویت می‌نماید.
+
+بنابراین، یادگیری زبان دوم در سنین پایین نه تنها سردر
+[elapsed: 5.6s]
+
+──────── Q44 ────────
+Q: چطور بفهمم فرزندم پیشرفت کرده؟
+A: فرزندتان در حال پیشرفت است اگر با اعتماد به نفس بیشتری صحبت کند، کلمات آموخته شده را در موقعیت‌های مختلف استفاده کند، به طور فعال در آموزش شرکت کند و مطالب گذشته را بهتر به یاد بیاورد. همچنین، اپلیکیشن دکتر اینگلیش نمودار پیشرفت و نتایج فعالیت‌ها را نشان می‌دهد تا شما بتوانید روند یادگیری او را به دقت دنبال کنید.
+[elapsed: 2.9s]
+
+──────── Q45 ────────
+Q: هوای تهران چطوره؟
+A: متأسفانه اطلاعاتی درباره وضعیت هوا در تهران در این لحظه ندارم. من فقط می‌توانم درباره آکادمی دکتر اینگیلیش و دوره‌هایش کمکتون کنم.
+[elapsed: 1.9s]
+
+──────── Q46 ────────
+Q: قیمت بیت‌کوین چنده؟
+A: اطلاعات دقیقی درباره قیمت بیت‌کوین در دسترس من نیست. من فقط می‌توانم در مورد آکادمی دکتر اینگلیش و دوره‌های آن به شما کمک کنم.
+[elapsed: 1.9s]
+
+──────── Q47 ────────
+Q: فوتبال دیشب نتیجه‌اش چی شد؟
+A: من متاسفانه اطلاعات دقیقی درباره نتیجه فوتبال دیشب ندارم. من فقط می‌توانم در مورد آکادمی دکتر اینگیلیش و دوره‌هایش به شما کمک کنم.
+[elapsed: 1.8s]
+
+──────── Q48 ────────
+Q: یه دستور پخت قرمه سبزی بده.
+A: متأسفانه اطلاعات دقیقی درباره دستور پخت قرمه سبزی در دسترس من نیست. من فقط می‌توانم درباره آکادمی دکتر اینگیلیش و دوره‌هایش کمکتون کنم.
+[elapsed: 1.9s]
+
+──────── Q49 ────────
+Q: معنی خواب دیدن مار چیه؟
+A: من متاسفانه اطلاعات دقیقی درباره معنای خواب دیدن مار ندارم. من فقط می‌توانم در مورد آکادمی دکتر اینگلیش و دوره‌هایش به شما کمک کنم.
+[elapsed: 1.8s]
+
+──────── Q50 ────────
+Q: سلام
+A: سلام! خوش اومدی 😊 چه سوالی درباره دکتر اینگیلیش داری؟
+[elapsed: 0.0s]
+
+──────── Q51 ────────
+Q: درود
+A: سلام! 😊 در خدمتم. چه کمکی می‌تونم بکنم؟
+[elapsed: 0.0s]
+
+──────── Q52 ────────
+Q: صبح بخیر
+A: سلام! خوش اومدی 😊 چه سوالی درباره دکتر اینگیلیش داری؟
+[elapsed: 0.0s]
+
+──────── Q53 ────────
+Q: چطوری؟
+A: خوبم و سرحال! 😊 تو چطوری؟ چه کمکی می‌تونم بکنم؟
+[elapsed: 0.0s]
+
+──────── Q54 ────────
+Q: خوبی؟
+A: همه چیز خوبه، ممنون! 🌟 چطور می‌تونم کمکت کنم؟
+[elapsed: 0.0s]
+
+──────── Q55 ────────
+Q: چه خبر؟
+A: عالیم، مرسی که پرسیدی! 😊 چه سوالی داری؟
+[elapsed: 0.0s]
+
+──────── Q56 ────────
+Q: حالت چطوره؟
+A: خوبم، ممنون! 😊 چه کمکی از دستم برمیاد؟
+[elapsed: 0.0s]
+
+──────── Q57 ────────
+Q: ممنون
+A: لطف داری! 😊 در خدمتم.
+[elapsed: 0.0s]
+
+──────── Q58 ────────
+Q: مرسی
+A: لطف داری! 😊 در خدمتم.
+[elapsed: 0.0s]
+
+──────── Q59 ────────
+Q: خداحافظ
+A: خداحافظ! روز خوبی داشته باشی 👋
+[elapsed: 0.0s]
+
+──────── Q60 ────────
+Q: Hi
+A: Hey there! 😊 What can I help you with?
+[elapsed: 0.0s]
+
+──────── Q61 ────────
+Q: Hello
+A: Hi there! 😊 What would you like to know about Dr English Academy?
+[elapsed: 0.0s]
+
+──────── Q62 ────────
+Q: How are you?
+A: All good here, thanks! 😊 What can I do for you?
+[elapsed: 0.0s]
+
+──────── Q63 ────────
+Q: Thanks
+A: You're welcome! 😊 Let me know if you have any other questions.
+[elapsed: 0.0s]
+
+──────── Q64 ────────
+Q: Goodbye
+A: See you! 👋 Have a wonderful day.
+[elapsed: 0.0s]
+

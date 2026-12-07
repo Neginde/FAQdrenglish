@@ -12,6 +12,12 @@ class ChatRequest(BaseModel):
     conversation_id: str | None = None
 
 
+class ChatResponse(BaseModel):
+    """Non-streaming response."""
+    conversation_id: str
+    answer: str
+
+
 class MessageOut(BaseModel):
     id: str
     role: str

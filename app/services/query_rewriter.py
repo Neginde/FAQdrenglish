@@ -1,15 +1,10 @@
-"""Query rewriting — async.
-
-Turns a follow-up message into a standalone search query.
-Runs BEFORE retrieval when conversation history exists.
-Failure mode: any exception returns the original message (fail-open).
-"""
+"""Query rewriting — async."""
 
 from __future__ import annotations
 
 from app.core.logging import get_logger
 from app.domain.models import Conversation, Message, Role
-from app.domain.prompts import QUERY_REWRITE_PROMPT
+from app.domain.prompts import QUERY_REWRITE_PROMPT, _script_label
 from app.services.llm_client import LLMClient
 
 log = get_logger("query_rewriter")
@@ -39,6 +34,18 @@ class LLMQueryRewriter:
             return message
         if rewritten.lower() == message.lower():
             return message
+
+        # Language mismatch guard: if rewrite changed the language, fall back
+        if _script_label(rewritten) != _script_label(message):
+            log.warning(
+                "query_rewrite_lang_mismatch",
+                extra={
+                    "expected": _script_label(message),
+                    "actual": _script_label(rewritten),
+                },
+            )
+            return message
+
         return rewritten
 
     def _format_history(self, conversation: Conversation) -> str:
